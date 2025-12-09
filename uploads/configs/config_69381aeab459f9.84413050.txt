@@ -1,0 +1,244 @@
+import React, { useState } from 'react';
+import { Circle } from 'lucide-react';
+
+const WaterJugStateSpace = () => {
+  const [highlightPath, setHighlightPath] = useState(false);
+
+  // Define all reachable states in tree layout
+  const states = [
+    { id: '0,0', x: 400, y: 50, label: '(0,0)', isInitial: true },
+    // Level 2
+    { id: '3,0', x: 250, y: 130, label: '(3,0)' },
+    { id: '0,7', x: 550, y: 130, label: '(0,7)' },
+    // Level 3
+    { id: '0,3', x: 180, y: 210, label: '(0,3)' },
+    { id: '3,7', x: 320, y: 210, label: '(3,7)' },
+    { id: '0,7-2', x: 480, y: 210, label: '(0,7)', displayAs: '(0,7)' },
+    // Level 4
+    { id: '3,3', x: 120, y: 290, label: '(3,3)' },
+    { id: '3,4', x: 280, y: 290, label: '(3,4)' },
+    { id: '3,4-2', x: 400, y: 290, label: '(3,4)', displayAs: '(3,4)' },
+    // Level 5
+    { id: '0,6', x: 80, y: 370, label: '(0,6)' },
+    { id: '0,4', x: 220, y: 370, label: '(0,4)' },
+    { id: '3,4-3', x: 340, y: 370, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-4', x: 460, y: 370, label: '(3,4)', displayAs: '(3,4)' },
+    // Level 6
+    { id: '3,6', x: 60, y: 450, label: '(3,6)' },
+    { id: '0,4-2', x: 180, y: 450, label: '(0,4)', displayAs: '(0,4)' },
+    { id: '3,4-5', x: 300, y: 450, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-6', x: 420, y: 450, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '0,7-3', x: 540, y: 450, label: '(0,7)', displayAs: '(0,7)' },
+    // Level 7
+    { id: '2,7', x: 50, y: 530, label: '(2,7)' },
+    { id: '0,4-3', x: 150, y: 530, label: '(0,4)', displayAs: '(0,4)' },
+    { id: '3,4-7', x: 270, y: 530, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-8', x: 390, y: 530, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-9', x: 510, y: 530, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-10', x: 630, y: 530, label: '(3,4)', displayAs: '(3,4)' },
+    // Level 8
+    { id: '2,0', x: 40, y: 610, label: '(2,0)' },
+    { id: '0,4-4', x: 140, y: 610, label: '(0,4)', displayAs: '(0,4)' },
+    { id: '3,4-11', x: 260, y: 610, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-12', x: 500, y: 610, label: '(3,4)', displayAs: '(3,4)' },
+    { id: '3,4-13', x: 620, y: 610, label: '(3,4)', displayAs: '(3,4)' },
+    // Level 9
+    { id: '0,2', x: 40, y: 690, label: '(0,2)' },
+    { id: '0,4-5', x: 140, y: 690, label: '(0,4)', displayAs: '(0,4)' },
+    { id: '3,4-14', x: 260, y: 690, label: '(3,4)', displayAs: '(3,4)' },
+    // Bottom level - Goals
+    { id: '0,5', x: 180, y: 770, label: '(0,5)', isGoal: true },
+    { id: '0,5-2', x: 400, y: 770, label: '(0,5)', isGoal: true },
+    { id: '0,4-6', x: 580, y: 770, label: '(0,4)', displayAs: '(0,4)' }
+  ];
+
+  // Define edges in tree structure
+  const edges = [
+    // Level 1 to 2
+    { from: '0,0', to: '3,0' },
+    { from: '0,0', to: '0,7' },
+    // Level 2 to 3
+    { from: '3,0', to: '0,3' },
+    { from: '3,0', to: '3,7' },
+    { from: '0,7', to: '0,7-2' },
+    // Level 3 to 4
+    { from: '0,3', to: '3,3' },
+    { from: '3,7', to: '3,4' },
+    { from: '0,7-2', to: '3,4-2' },
+    // Level 4 to 5
+    { from: '3,3', to: '0,6' },
+    { from: '3,4', to: '0,4' },
+    { from: '3,4-2', to: '3,4-3' },
+    { from: '3,4-2', to: '3,4-4' },
+    // Level 5 to 6
+    { from: '0,6', to: '3,6' },
+    { from: '0,4', to: '0,4-2' },
+    { from: '3,4-3', to: '3,4-5' },
+    { from: '3,4-4', to: '3,4-6' },
+    { from: '3,4-4', to: '0,7-3' },
+    // Level 6 to 7
+    { from: '3,6', to: '2,7' },
+    { from: '0,4-2', to: '0,4-3' },
+    { from: '3,4-5', to: '3,4-7' },
+    { from: '3,4-6', to: '3,4-8' },
+    { from: '3,4-6', to: '3,4-9' },
+    { from: '0,7-3', to: '3,4-10' },
+    // Level 7 to 8
+    { from: '2,7', to: '2,0' },
+    { from: '0,4-3', to: '0,4-4' },
+    { from: '3,4-7', to: '3,4-11' },
+    { from: '3,4-9', to: '3,4-12' },
+    { from: '3,4-10', to: '3,4-13' },
+    // Level 8 to 9
+    { from: '2,0', to: '0,2' },
+    { from: '0,4-4', to: '0,4-5' },
+    { from: '3,4-11', to: '3,4-14' },
+    // Level 9 to goals
+    { from: '0,2', to: '0,5' },
+    { from: '0,4-5', to: '0,5' },
+    { from: '3,4-14', to: '0,5-2' },
+    { from: '3,4-12', to: '0,5-2' },
+    { from: '3,4-13', to: '0,4-6' }
+  ];
+
+  // Solution path (one main path through tree)
+  const solutionPath = ['0,0', '3,0', '0,3', '3,3', '0,6', '3,6', '2,7', '2,0', '0,2', '0,5'];
+
+  const isEdgeInPath = (from, to) => {
+    if (!highlightPath) return false;
+    for (let i = 0; i < solutionPath.length - 1; i++) {
+      if (solutionPath[i] === from && solutionPath[i + 1] === to) return true;
+    }
+    return false;
+  };
+
+  const isNodeInPath = (nodeId) => {
+    if (!highlightPath) return false;
+    return solutionPath.includes(nodeId);
+  };
+
+  return (
+    <div className="w-full bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-lg">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">Water Jug Problem - Search Tree</h2>
+        <p className="text-gray-600 mb-4">Goal: Get exactly 5L in the 7L jug → State (0,5)</p>
+        
+        <div className="flex gap-4 mb-4">
+          <button
+            onClick={() => setHighlightPath(!highlightPath)}
+            className={`px-4 py-2 rounded ${highlightPath ? 'bg-green-600 text-white' : 'bg-green-100 text-green-800'}`}
+          >
+            {highlightPath ? 'Hide Solution Path' : 'Show Solution Path'}
+          </button>
+        </div>
+      </div>
+
+      <svg width="700" height="850" className="bg-white rounded-lg shadow-lg">
+        <defs>
+          <marker
+            id="arrowhead"
+            markerWidth="10"
+            markerHeight="7"
+            refX="9"
+            refY="3.5"
+            orient="auto"
+          >
+            <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+          </marker>
+          <marker
+            id="arrowhead-highlight"
+            markerWidth="10"
+            markerHeight="7"
+            refX="9"
+            refY="3.5"
+            orient="auto"
+          >
+            <polygon points="0 0, 10 3.5, 0 7" fill="#16a34a" />
+          </marker>
+        </defs>
+
+        {/* Draw edges */}
+        {edges.map((edge, idx) => {
+          const fromState = states.find(s => s.id === edge.from);
+          const toState = states.find(s => s.id === edge.to);
+          if (!fromState || !toState) return null;
+
+          const isHighlighted = isEdgeInPath(edge.from, edge.to);
+          
+          return (
+            <g key={idx}>
+              <line
+                x1={fromState.x}
+                y1={fromState.y}
+                x2={toState.x}
+                y2={toState.y}
+                stroke={isHighlighted ? "#16a34a" : "#94a3b8"}
+                strokeWidth={isHighlighted ? "3" : "1.5"}
+                markerEnd={isHighlighted ? "url(#arrowhead-highlight)" : "url(#arrowhead)"}
+                opacity={isHighlighted ? 1 : 0.6}
+              />
+            </g>
+          );
+        })}
+
+        {/* Draw nodes */}
+        {states.map((state) => {
+          const isHighlighted = isNodeInPath(state.id);
+          
+          return (
+            <g key={state.id}>
+              <circle
+                cx={state.x}
+                cy={state.y}
+                r="25"
+                fill={state.isGoal ? "#ef4444" : state.isInitial ? "#22c55e" : isHighlighted ? "#86efac" : "#3b82f6"}
+                stroke={isHighlighted ? "#16a34a" : "#374151"}
+                strokeWidth={isHighlighted ? "3" : "2"}
+              />
+              <text
+                x={state.x}
+                y={state.y + 5}
+                textAnchor="middle"
+                className="text-sm font-semibold"
+                fill="white"
+              >
+                {state.displayAs || state.label}
+              </text>
+              {state.isInitial && (
+                <text x={state.x} y={state.y - 40} textAnchor="middle" className="text-xs font-bold fill-green-600">
+                  START
+                </text>
+              )}
+              {state.isGoal && (
+                <text x={state.x} y={state.y + 45} textAnchor="middle" className="text-xs font-bold fill-red-600">
+                  GOAL
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        {/* Legend */}
+        <g transform="translate(20, 800)">
+          <text className="text-sm font-semibold fill-gray-700">Legend:</text>
+          <circle cx="60" cy="15" r="8" fill="#22c55e" />
+          <text x="75" y="20" className="text-xs fill-gray-600">Initial State</text>
+          
+          <circle cx="180" cy="15" r="8" fill="#ef4444" />
+          <text x="195" y="20" className="text-xs fill-gray-600">Goal State</text>
+          
+          <circle cx="300" cy="15" r="8" fill="#3b82f6" />
+          <text x="315" y="20" className="text-xs fill-gray-600">Other States</text>
+        </g>
+      </svg>
+
+      <div className="mt-6 bg-white p-4 rounded-lg shadow">
+        <h3 className="font-semibold text-gray-800 mb-2">State Representation:</h3>
+        <p className="text-gray-600">(x, y) where x = amount in 3L jug, y = amount in 7L jug</p>
+        <p className="text-gray-600 mt-2">Search tree shows all possible states reachable from initial state (0,0)</p>
+      </div>
+    </div>
+  );
+};
+
+export default WaterJugStateSpace;

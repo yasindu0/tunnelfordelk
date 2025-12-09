@@ -1,0 +1,33 @@
+{
+    "files": [
+        {
+            "title": "vless://xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "config": "vless://xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "isp": "dialog",
+            "created_at": "2025-12-09 00:05:30",
+            "downloads": 0
+        },
+        {
+            "title": "dialog zoom",
+            "config": "vless://8e68437a-19b1-472d-b10a-afd71941e7bc@panther.tunnelfordelk.shop:443/?encryption=none&amp;flow=none&amp;security=tls&amp;sni=aka.ms&amp;alpn=h2&amp;type=tcp&amp;headerType=none#Home",
+            "isp": "other",
+            "file_path": null,
+            "file_name": null,
+            "file_type": null,
+            "file_size": null,
+            "created_at": "2025-12-09 21:29:29",
+            "downloads": 0
+        },
+        {
+            "title": "dialog zoom",
+            "config": "vless://8e68437a-19b1-472d-b10a-afd71941e7bc@panther.tunnelfordelk.shop:443/?encryption=none&amp;flow=none&amp;security=tls&amp;sni=aka.ms&amp;alpn=h2&amp;type=tcp&amp;headerType=none#Home",
+            "isp": "other",
+            "file_path": null,
+            "file_name": null,
+            "file_type": null,
+            "file_size": null,
+            "created_at": "2025-12-09 21:29:33",
+            "downloads": 0
+        }
+    ]
+}
